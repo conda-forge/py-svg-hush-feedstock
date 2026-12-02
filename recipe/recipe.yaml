@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.3.0"
+  version: "0.4.0"
 
 package:
   name: py-svg-hush
@@ -9,13 +9,13 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/p/py-svg-hush/py_svg_hush-${{ version }}.tar.gz
-  sha256: 2fa88bc467a655f0040f581b48e0449be1cd5b95cac3669b4ff17e5107243b8a
+  sha256: b3f0efe2349da3be83e5e149d882d39dbaaa3d67ed028993a9269b2e13c37e1a
 
 build:
   script:
     - python -m pip install . -vv --config-settings="build-args=--locked --auditwheel=skip --features=pyo3/extension-module"
     - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
-  number: 1
+  number: 0
 
 requirements:
   build:
